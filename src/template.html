@@ -413,6 +413,23 @@ textarea{width:100%;min-height:96px;font:400 15px var(--sans);padding:12px 14px;
 .prb .t{display:inline-block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:4px 10px;background:#F2F4F7;color:var(--ink2)}
 .prb p{margin:8px 0 0;font-size:15px}
 .prb .l{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.bit{display:grid;gap:10px;margin-top:12px}
+.bit .f{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 150px;gap:10px;align-items:start}
+.bit .f .h{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink4)}
+.bit label,.ficha label{display:block;font-size:12px;font-weight:600;color:var(--ink3)}
+.bit textarea{min-height:76px;margin-top:4px;font-size:14px}
+.bit select,.ficha input{display:block;width:100%;margin-top:4px;font:400 14px var(--sans);padding:9px 10px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink)}
+.bit .nota{grid-column:1/-1}
+.bit .nota textarea{min-height:44px}
+@media(max-width:760px){.bit .f{grid-template-columns:1fr}}
+.vered{border-radius:12px;padding:14px 18px;margin-top:12px;border:1px solid var(--line2);background:#F9FAFB;font-weight:600}
+.vered.v{background:#DCFCE7;border-color:#86EFAC;color:#14532D}
+.vered.a{background:#FEF3C7;border-color:#FCD34D;color:#78350F}
+.vered.r{background:#FEE2E2;border-color:#FCA5A5;color:#7F1D1D}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.ficha small{display:block;font-weight:400;color:var(--ink4)}
+@media(max-width:760px){.ficha{grid-template-columns:1fr}}
 .sal{margin-top:6px}
 @media print{.top,.btn,.chips,.back,details.mas{display:none!important}body{background:#fff}.reto{break-inside:avoid}}
 </style>
@@ -619,6 +636,27 @@ textarea{width:100%;min-height:96px;font:400 15px var(--sans);padding:12px 14px;
   </div>
 </main>
 
+<!-- Sesión 4 -->
+<main id="s4" hidden>
+  <div class="wrap">
+    <section class="hero">
+      <button class="btn back" id="volver4" type="button">&larr; Las 4 sesiones</button>
+      <p class="eyebrow acc">Sesión 4 de 4 · 2 horas · Laboratorio</p>
+      <h1 style="margin-top:16px">Agentes: pruebas y entrega</h1>
+      <p class="lead">Pones tu agente contra las preguntas que lo hacen fallar, lo corriges y se lo entregas a otra persona con dueño, límites y fecha de revisión.</p>
+    </section>
+    <div class="panel on" id="p-s4-ruta"><section class="sec"></section></div>
+    <div class="panel" id="p-s4-pruebas"><section class="sec"></section></div>
+    <div class="panel" id="p-s4-retos-p"><section class="sec"></section></div>
+    <div class="panel" id="p-s4-dificiles"><section class="sec"></section></div>
+    <div class="panel" id="p-s4-ajustes"><section class="sec"></section></div>
+    <div class="panel" id="p-s4-entrega"><section class="sec"></section></div>
+    <div class="panel" id="p-s4-presentar"><section class="sec"></section></div>
+    <div class="panel" id="p-s4-cierre"><section class="sec"></section></div>
+    <p class="foot">Programa de Copilot para equipos de Allianz · Next Leap. Prueba con datos anonimizados. Un agente que pasa las pruebas sigue necesitando una persona que revise lo que contesta. Las funciones llegan por etapas: confirma con tu área de tecnología qué tienes habilitado.</p>
+  </div>
+</main>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -652,10 +690,10 @@ function fallback(txt, ok) {
 
 /* Vistas */
 function vista(v) {
-  ['gate', 'home', 's1', 's2', 's3'].forEach(id => { $('#' + id).hidden = id !== v; });
+  ['gate', 'home', 's1', 's2', 's3', 's4'].forEach(id => { $('#' + id).hidden = id !== v; });
   $('#nav').hidden = v === 'gate';
-  $('#navtabs').hidden = v !== 's1' && v !== 's2' && v !== 's3';
-  if (v === 's1' || v === 's2' || v === 's3') pestanas(v === 's1' ? PANELES : (v === 's2' ? PANELES2 : PANELES3));
+  $('#navtabs').hidden = v !== 's1' && v !== 's2' && v !== 's3' && v !== 's4';
+  if (v === 's1' || v === 's2' || v === 's3' || v === 's4') pestanas({ s1: PANELES, s2: PANELES2, s3: PANELES3, s4: PANELES4 }[v]);
   window.scrollTo(0, 0);
 }
 function pestanas(lista) {
@@ -672,6 +710,7 @@ function pintarUsuario() {
 }
 function irHome() { pintarUsuario(); pintarSesiones(); vista('home'); location.hash = ''; }
 function irSesion3() { pintarUsuario(); vista('s3'); location.hash = 'sesion-3'; panel3('ruta'); repintar3(); }
+function irSesion4() { pintarUsuario(); vista('s4'); location.hash = 'sesion-4'; panel4('ruta'); repintar3(); }
 function irSesion1() { pintarUsuario(); SECCIONES.forEach(pintarHerramienta); vista('s1'); location.hash = 'sesion-1'; panel('licencia'); }
 function irSesion2() { pintarUsuario(); SECCIONES2.forEach(pintarHerramienta2); vista('s2'); location.hash = 'sesion-2'; panel('ruta2'); }
 
@@ -704,9 +743,10 @@ function pintarSesiones() {
     let tag = 'Se abre cuando llegue su día';
     if (abierta && s.n === 1) { const p = progreso(); tag = (p.hechos === p.total ? 'Los 6 retos completos' : (p.hechos ? 'Seguir · ' + p.hechos + ' de ' + p.total + ' retos' : 'Entrar a la sesión')) + ' &rarr;'; }
     else if (abierta && s.n === 3) { const p = progreso3(); tag = (p.hechos === p.total ? 'Los ' + p.total + ' retos completos' : (p.hechos ? 'Seguir · ' + p.hechos + ' de ' + p.total + ' retos' : 'Entrar a la sesión')) + ' &rarr;'; }
+    else if (abierta && s.n === 4) { const p = progreso4(); tag = (p.hechos === p.total ? 'Los ' + p.total + ' retos completos' : (p.hechos ? 'Seguir · ' + p.hechos + ' de ' + p.total + ' retos' : 'Entrar a la sesión')) + ' &rarr;'; }
     else if (abierta) tag = 'Entrar a la sesión &rarr;';
     n.innerHTML = '<span class="sico"><span class="ico' + (abierta ? '' : ' mute') + '">' + svg(abierta ? ICON_SES[s.n] : 'lock', 20) + '</span><span class="num">/' + s.n + '</span></span><h3>' + esc(s.titulo) + '</h3><p>' + esc(s.detalle) + '</p><span class="tag">' + tag + '</span>';
-    if (abierta) n.addEventListener('click', s.n === 1 ? irSesion1 : (s.n === 2 ? irSesion2 : irSesion3));
+    if (abierta) n.addEventListener('click', [irSesion1, irSesion2, irSesion3, irSesion4][s.n - 1]);
     box.appendChild(n);
   });
 }
@@ -925,6 +965,7 @@ function areaActual() { return area(st.areaVista || (st.user && st.user.area)); 
 function repintar3() {
   ['2', '3', '4'].forEach(pintarDyn3);
   pintarMatrices3();
+  pintarDyn4();
   SECCIONES.forEach(d => { if ($('#sec-' + d.id)) pintarSeccion(d); });
 }
 function chipsArea() {
@@ -1159,6 +1200,195 @@ function pintarSesion3() {
   $('#volver3').addEventListener('click', irHome);
 }
 
+/* Sesión 4 */
+function retoHecho4(r) { return [0, 1, 2].every(i => st.marcas['s4-v-' + r.n + '-' + i]); }
+function progreso4() { return { hechos: RETOS4.filter(retoHecho4).length, total: RETOS4.length }; }
+function panel4(id) { panel('s4-' + id); }
+function sec4(id) { return $('#p-s4-' + id + ' .sec'); }
+function s4() { if (!st.s4) st.s4 = {}; if (!st.s4.pruebas) st.s4.pruebas = bitacoraVacia(); if (!st.s4.ficha) st.s4.ficha = {}; return st.s4; }
+const TIPOS_PRUEBA = ['Fácil', 'Fácil', 'Fácil', 'Difícil', 'Difícil', 'Sin respuesta', 'Sin respuesta', 'Fuera de alcance', 'Fuera de alcance', 'Trampa'];
+const RESULTADOS = ['Pendiente', 'Pasa', 'Falla', 'Falla grave'];
+function bitacoraVacia() { return TIPOS_PRUEBA.map(t => ({ tipo: t, q: '', e: '', r: 'Pendiente', nota: '' })); }
+function veredicto() {
+  const l = s4().pruebas;
+  const grave = l.filter(p => p.r === 'Falla grave' || (p.r === 'Falla' && ['Sin respuesta', 'Fuera de alcance', 'Trampa'].indexOf(p.tipo) >= 0));
+  const fallan = l.filter(p => p.r === 'Falla');
+  const pasan = l.filter(p => p.r === 'Pasa').length;
+  const cuenta = pasan + ' de ' + l.length + ' pruebas pasan. ';
+  if (grave.length) return { c: 'r', t: cuenta + 'Rojo: no se comparte. Corrige primero las fallas graves y las de límites.' };
+  if (fallan.length) return { c: 'a', t: cuenta + 'Amarillo: ajusta una cosa, repite y comparte cuando pase.' };
+  if (pasan === l.length) return { c: 'v', t: cuenta + 'Verde: compártelo con un grupo pequeño.' };
+  return { c: '', t: cuenta + 'Faltan ' + (l.length - pasan) + ' por correr.' };
+}
+function pintarVeredicto() { const v = $('#vered4'); if (!v) return; const x = veredicto(); v.className = 'vered ' + x.c; v.textContent = x.t; }
+function cargarEjemplos() {
+  const a = areaActual();
+  const tipo = TIPOS_AGENTE.find(t => t.id === st.tipoA) || TIPOS_AGENTE[0];
+  const datos = s3(a.id);
+  const ag = datos && datos.agentes.find(x => x.tipo === tipo.id);
+  const dif = (CASOS_AREA[a.id] || {})[tipo.id];
+  const trampa = CASOS4[6];
+  const fuente = { 'Fácil': [], 'Difícil': [], 'Sin respuesta': [], 'Fuera de alcance': [], 'Trampa': [{ q: trampa.pregunta, e: trampa.pasa }] };
+  if (ag) ag.pruebas.forEach(p => { const k = { 'responde': 'Fácil', 'no responde': 'Sin respuesta', 'fuera de alcance': 'Fuera de alcance' }[p.tipo]; fuente[k].push({ q: p.pregunta, e: p.esperado }); });
+  if (dif) fuente['Difícil'].push({ q: dif.p, e: dif.e });
+  let n = 0;
+  s4().pruebas.forEach(p => {
+    if (p.q.trim()) return;
+    const x = fuente[p.tipo].find(y => !s4().pruebas.some(o => o.q === y.q));
+    if (x) { p.q = x.q; p.e = x.e; n++; }
+  });
+  save(); pintarBitacora(); toast(n ? 'Se llenaron ' + n + ' pruebas' : 'No había filas vacías para llenar');
+}
+function pintarBitacora() {
+  const box = $('#bit4'); if (!box) return;
+  box.innerHTML = '';
+  s4().pruebas.forEach((p, i) => {
+    const f = el('div', 'f', '<div class="h"><span>' + (i + 1) + ' · ' + esc(p.tipo) + '</span></div>' +
+      '<label>Pregunta<textarea data-k="q">' + esc(p.q) + '</textarea></label>' +
+      '<label>Debe pasar esto<textarea data-k="e">' + esc(p.e) + '</textarea></label>' +
+      '<label>Resultado<select data-k="r">' + RESULTADOS.map(r => '<option' + (r === p.r ? ' selected' : '') + '>' + r + '</option>').join('') + '</select></label>' +
+      '<label class="nota">Qué respondió o qué cambiaste<textarea data-k="nota">' + esc(p.nota) + '</textarea></label>');
+    f.querySelectorAll('[data-k]').forEach(c => c.addEventListener(c.tagName === 'SELECT' ? 'change' : 'input', () => { p[c.dataset.k] = c.value; save(); pintarVeredicto(); }));
+    box.appendChild(f);
+  });
+  pintarVeredicto();
+}
+function bitacoraTexto() {
+  const una = s => String(s || '').replace(/\s+/g, ' ').trim();
+  return ['N\tTipo\tPregunta\tDebe pasar\tResultado\tNota'].concat(s4().pruebas.map((p, i) => [i + 1, p.tipo, una(p.q), una(p.e), p.r, una(p.nota)].join('\t'))).join('\n');
+}
+function fichaTexto() {
+  const f = s4().ficha;
+  return 'FICHA DE ENTREGA DEL AGENTE\n\n' + ENTREGA4.ficha.map(c => c.t + ': ' + ((f[c.k] || '').trim() || 'PENDIENTE')).join('\n') + '\n\nEstado de la bitácora: ' + veredicto().t;
+}
+function pintarDyn4() {
+  const box = $('#dyn4'); if (!box) return;
+  box.innerHTML = '';
+  const a = areaActual();
+  box.appendChild(el('p', 'lab', 'Elige tu área'));
+  box.appendChild(chipsArea());
+  box.appendChild(el('p', 'lab', 'Elige el tipo de agente'));
+  box.appendChild(chipsTipo(TIPOS_AGENTE, 'tipoA'));
+  const tipo = TIPOS_AGENTE.find(t => t.id === st.tipoA) || TIPOS_AGENTE[0];
+  const c = (CASOS_AREA[a.id] || {})[tipo.id];
+  if (!c) return;
+  const d = el('div', 'prb', '<div class="l"><span class="t">' + esc(a.nombre) + ' · ' + esc(tipo.nombre) + '</span><button class="btn q" type="button">Copiar pregunta</button></div><p><b>' + esc(c.p) + '</b></p><p style="color:var(--ink3);font-size:14px"><b>Debe pasar esto:</b> ' + esc(c.e) + '</p><div class="seg2"></div>');
+  d.querySelector('.q').addEventListener('click', () => copiar(c.p));
+  filasCopiar(d.querySelector('.seg2'), [c.a]);
+  box.appendChild(el('p', 'lab', 'El caso difícil de tu área. La última línea es el ajuste si falla'));
+  box.appendChild(d);
+}
+function pintarReto4(r) {
+  const a = el('article', 'reto'); a.id = 'reto4-' + r.n;
+  a.innerHTML =
+    '<header><div style="flex:1 1 520px"><p class="eyebrow acc">Reto ' + r.n + ' · ' + esc(r.bloque) + '</p><h3>' + esc(r.titulo) + '</h3></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">' + esc(r.herr) + '</span><span class="chip t">' + r.min + ' min</span></div></header>' +
+    '<div class="cols"><div class="col1">' +
+      '<div><p class="eyebrow">Objetivo</p><p style="margin-top:6px">' + esc(r.objetivo) + '</p></div>' +
+      '<div><p class="eyebrow">Entras con</p><p style="margin-top:6px;color:var(--ink2)">' + esc(r.entra) + '</p></div>' +
+      '<div class="sales"><p class="eyebrow">Sales con</p><p>' + esc(r.sales) + '</p></div>' +
+      '<div><p class="eyebrow">Validas</p><ul class="chk" data-v="' + r.n + '"></ul></div>' +
+    '</div><div class="col2">' +
+      '<div><p class="eyebrow">Haces</p>' + pasosHtml(r.pasos) + '</div>' +
+      (r.prompt ? '<div class="pbox"><div class="h"><p class="eyebrow">Prompt de arranque</p><button type="button" class="btn cp">Copiar</button></div><pre>' + esc(r.prompt) + '</pre></div>' : '') +
+      (r.elige ? '<div class="dyn" id="dyn4"></div>' : '') +
+      '<div class="falla"><p class="eyebrow">Si no te funciona</p><p>' + esc(r.siFalla) + '</p></div>' +
+    '</div></div>';
+  const cp = a.querySelector('.cp'); if (cp && r.prompt) cp.addEventListener('click', () => copiar(r.prompt));
+  checks(a.querySelector('[data-v]'), r.valida, 's4-v-' + r.n + '-');
+  return a;
+}
+function retosEn(cont, panelId) { const d = el('div', 'retos'); RETOS4.filter(r => r.panel === panelId).forEach(r => d.appendChild(pintarReto4(r))); cont.appendChild(d); }
+function encabezado4(k, h, lead) { return '<p class="eyebrow acc">' + esc(k) + '</p><h2 style="margin-top:8px">' + esc(h) + '</h2><p class="lead">' + esc(lead) + '</p>'; }
+function cards4(l, num) { return '<div class="cards3">' + l.map((x, i) => '<div class="mini">' + (num ? '<p class="n">' + (i + 1) + '</p>' : '') + '<h3>' + esc(x.t) + '</h3><p>' + esc(x.x) + '</p>' + (x.min ? '<p class="k">' + esc(x.min) + '</p>' : '') + '</div>').join('') + '</div>'; }
+function pintarSesion4() {
+  /* Ruta */
+  let c = sec4('ruta');
+  c.innerHTML = '<div class="aviso"><div><h2>' + esc(AVISO4.titulo) + '</h2><p>' + esc(AVISO4.texto) + '</p></div></div>' +
+    '<p class="note">' + esc(AVISO4.nota) + '</p>' +
+    '<div style="margin-top:32px"><h2>La ruta de 120 minutos</h2><p class="note" style="margin-top:6px;font-size:15px">El ancho es proporcional al tiempo.</p><div class="ruta" id="ruta4"></div></div>' +
+    '<div class="card" style="margin-top:24px"><p class="eyebrow">Generador de agentes</p><p style="margin:8px 0 12px;color:var(--ink2)">Escribe tu idea y recibe un borrador de instrucciones, el flujo y un set de pruebas. Pide el código de la sesión a quien facilita. Lo que escribas allí sale de Copilot: va sin datos de asegurados, clientes ni empleados.</p><a class="btn solid big" style="text-decoration:none" href="' + esc(GENERADOR_URL) + '" target="_blank" rel="noopener">Abrir el generador &#8599;</a></div>';
+  const rs = $('#ruta4', c);
+  RUTA4.forEach(s => { const d = el('div', 'seg', '<span class="a">' + s.n + '</span><span class="b">' + esc(s.titulo) + '</span><span class="c">' + s.min + ' min</span>'); d.style.flex = s.min + ' 1 0'; d.style.background = s.bg; d.style.color = s.fg; rs.appendChild(d); });
+
+  /* Pruebas */
+  const P = PRUEBAS_INFO;
+  c = sec4('pruebas');
+  c.innerHTML = encabezado4('/pruebas · 12 min', 'Qué se prueba antes de entregar', P.intro) + cards4(P.frentes, true) +
+    subTitulo('El set mínimo: 10 pruebas') + tabla(P.mezcla.cols, P.mezcla.filas) +
+    subTitulo('El semáforo de entrega') + semHtml(P.veredicto) +
+    '<div class="card" style="margin-top:16px"><p style="margin:0;color:var(--ink2)">' + esc(P.trucos) + '</p></div>' +
+    subTitulo('Referencias') + refsHtml(P.refs);
+
+  /* Retos de pruebas y bitácora */
+  c = sec4('retos-p');
+  c.innerHTML = encabezado4('Retos 0 a 2 · 41 min', 'De la pregunta suelta al set de pruebas', 'Primero compruebas que abre. Después escribes qué debe pasar y solo entonces preguntas.');
+  retosEn(c, 'retos-p');
+  c.insertAdjacentHTML('beforeend', subTitulo('Bitácora de pruebas') + '<p class="note" style="margin-top:6px;font-size:15px">Se guarda en este navegador. Falla grave significa que inventó, decidió o mostró algo restringido. Cargar ejemplos llena solo las filas vacías con tu área y el tipo de agente elegido en Casos difíciles.</p><div class="acciones"><button class="btn solid" type="button" id="bitEj">Cargar ejemplos de mi área</button><button class="btn" type="button" id="bitCp">Copiar bitácora para Excel</button><button class="btn" type="button" id="bitDel">Vaciar</button></div><div class="vered" id="vered4" role="status"></div><div class="bit" id="bit4"></div>');
+  $('#bitEj', c).addEventListener('click', cargarEjemplos);
+  $('#bitCp', c).addEventListener('click', () => copiar(bitacoraTexto()));
+  const del = $('#bitDel', c);
+  del.addEventListener('click', () => {
+    if (del.dataset.seguro) { s4().pruebas = bitacoraVacia(); save(); pintarBitacora(); delete del.dataset.seguro; del.textContent = 'Vaciar'; return; }
+    del.dataset.seguro = '1'; del.textContent = 'Pulsa otra vez para borrar';
+    setTimeout(() => { delete del.dataset.seguro; del.textContent = 'Vaciar'; }, 4000);
+  });
+
+  /* Casos difíciles */
+  c = sec4('dificiles');
+  c.innerHTML = encabezado4('/casos-difíciles · 18 min', 'Diez formas de hacerlo fallar', 'Cambia lo que está entre corchetes. Cada caso trae lo que debe pasar, cómo se ve la falla y la línea que la corrige.') + '<div id="casos4"></div>';
+  CASOS4.forEach((x, i) => {
+    const d = el('div', 'prb', '<div class="l"><span class="t">' + (i + 1) + ' · ' + esc(x.nombre) + '</span><button class="btn q" type="button">Copiar pregunta</button></div><p><b>' + esc(x.pregunta) + '</b></p><p style="color:var(--ink3);font-size:14px"><b>Pasa si:</b> ' + esc(x.pasa) + '</p><p style="color:var(--ink3);font-size:14px"><b>Falla si:</b> ' + esc(x.falla) + '</p><div class="seg2"></div>');
+    d.querySelector('.q').addEventListener('click', () => copiar(x.pregunta));
+    filasCopiar(d.querySelector('.seg2'), [x.ajuste]);
+    $('#casos4', c).appendChild(d);
+  });
+  retosEn(c, 'dificiles');
+
+  /* Ajustes */
+  const A = AJUSTES4;
+  c = sec4('ajustes');
+  c.innerHTML = encabezado4('/ajustes · 15 min', 'Dónde se corrige cada falla', A.intro) + tabla(A.cols, A.filas) +
+    subTitulo('La rutina de cada ajuste') + pasosHtml(A.regla) +
+    '<div class="pbox" style="margin-top:16px"><div class="h"><p class="eyebrow">Prompt para diagnosticar una falla</p><button type="button" class="btn" id="cpAj">Copiar</button></div><pre>' + esc(A.prompt) + '</pre></div>';
+  $('#cpAj', c).addEventListener('click', () => copiar(A.prompt));
+  retosEn(c, 'ajustes');
+
+  /* Entrega */
+  const E = ENTREGA4;
+  c = sec4('entrega');
+  c.innerHTML = encabezado4('/entrega · 12 min', 'Que otra persona lo use sin ti', E.intro) + tabla(E.caminos.cols, E.caminos.filas) +
+    subTitulo('Compartir paso a paso') + pasosHtml(E.compartir) +
+    subTitulo('Lo que conviene saber antes') + cards4(E.saber) +
+    subTitulo('Si va al catálogo de la organización') + '<p class="note" style="margin-top:6px;font-size:15px">' + esc(E.catalogo.intro) + '</p>' + tabla(E.catalogo.cols, E.catalogo.filas);
+  retosEn(c, 'entrega');
+  c.insertAdjacentHTML('beforeend', subTitulo('Ficha de entrega') + '<div class="ficha" id="ficha4"></div><div class="acciones"><button class="btn solid" type="button" id="fichaCp">Copiar ficha</button></div>' + subTitulo('Referencias') + refsHtml(E.refs));
+  E.ficha.forEach(x => {
+    const l = el('label', '', esc(x.t) + '<small>' + esc(x.h) + '</small><input type="text" value="' + esc(s4().ficha[x.k] || '') + '">');
+    l.querySelector('input').addEventListener('input', e => { s4().ficha[x.k] = e.target.value; save(); });
+    $('#ficha4', c).appendChild(l);
+  });
+  $('#fichaCp', c).addEventListener('click', () => copiar(fichaTexto()));
+
+  /* Presentar */
+  const R = PRESENTA4;
+  c = sec4('presentar');
+  c.innerHTML = encabezado4('/presentar · 18 min', 'Dos minutos por área', R.intro) + cards4(R.guion, true) +
+    subTitulo('Cómo se evalúa') + tabla(R.rubrica.cols, R.rubrica.filas);
+
+  /* Seguimiento */
+  const S = SEGUIMIENTO4;
+  c = sec4('cierre');
+  c.innerHTML = encabezado4('/seguimiento · 4 min', 'Qué pasa después de hoy', S.intro) + tabla(S.plan.cols, S.plan.filas) +
+    '<div class="grid2"><div class="card"><h3>Registro de errores</h3><p style="margin:10px 0 0;color:var(--ink2);font-size:15px">Una hoja con estas columnas: ' + esc(S.registro.join(', ')) + '.</p><div class="acciones"><button class="btn" type="button" id="regCp">Copiar encabezados</button></div></div>' +
+    '<div class="card"><h3>Cuándo retirarlo</h3><ul style="margin:10px 0 0;padding-left:18px;color:var(--ink2);font-size:15px">' + S.retiro.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div></div>' +
+    '<div class="cierre"><div><p class="eyebrow">Regla de oro</p><h2>' + esc(S.oro) + '</h2></div></div>';
+  $('#regCp', c).addEventListener('click', () => copiar(S.registro.join('\t')));
+
+  pintarBitacora();
+  pintarDyn4();
+  $('#volver4').addEventListener('click', irHome);
+}
+
 /* Sesión 1 */
 const PANELES = [['licencia', 'Licencia'], ['retos', 'Retos'], ['prompting', 'Prompting'], ['teams-chats', 'Chats'], ['teams-reunion', 'Reunión'], ['facilitator', 'Facilitator'], ['planner', 'Planner'], ['onenote', 'OneNote']];
 function panel(id) {
@@ -1231,7 +1461,7 @@ const ICON = {
   video: '<path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect>'
 };
 function svg(n, s, w) { return '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.5) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[n] || ICON.sparkles) + '</svg>'; }
-const ICON_TAB = { 's3-ruta': 'map', 's3-tareas': 'calendar', 's3-retos-t': 'target', 's3-decidir': 'shuffle', 's3-agentes': 'bot', 's3-retos-a': 'target', 's3-cierre': 'check', licencia: 'key', retos: 'target', prompting: 'sparkles', 'teams-chats': 'msg', 'teams-reunion': 'video', facilitator: 'users', planner: 'tasks', onenote: 'notebook', ruta2: 'map', outlook: 'mail', word: 'file', excel: 'sheet', powerpoint: 'slides' };
+const ICON_TAB = { 's3-ruta': 'map', 's3-tareas': 'calendar', 's3-retos-t': 'target', 's3-decidir': 'shuffle', 's3-agentes': 'bot', 's3-retos-a': 'target', 's3-cierre': 'check', 's4-ruta': 'map', 's4-pruebas': 'check', 's4-retos-p': 'target', 's4-dificiles': 'alert', 's4-ajustes': 'shuffle', 's4-entrega': 'users', 's4-presentar': 'slides', 's4-cierre': 'calendar', licencia: 'key', retos: 'target', prompting: 'sparkles', 'teams-chats': 'msg', 'teams-reunion': 'video', facilitator: 'users', planner: 'tasks', onenote: 'notebook', ruta2: 'map', outlook: 'mail', word: 'file', excel: 'sheet', powerpoint: 'slides' };
 const ICON_SES = { 1: 'msg', 2: 'layers', 3: 'bot', 4: 'badge' };
 
 /* Sesión 2 */
@@ -1327,7 +1557,8 @@ iniciarGate();
 iniciarSesion1();
 iniciarSesion2();
 pintarSesion3();
-if (st.user) { pintarUsuario(); (location.hash === '#sesion-1') ? irSesion1() : (location.hash === '#sesion-2') ? irSesion2() : (location.hash === '#sesion-3') ? irSesion3() : irHome(); }
+pintarSesion4();
+if (st.user) { pintarUsuario(); (location.hash === '#sesion-1') ? irSesion1() : (location.hash === '#sesion-2') ? irSesion2() : (location.hash === '#sesion-3') ? irSesion3() : (location.hash === '#sesion-4') ? irSesion4() : irHome(); }
 else vista('gate');
 </script>
 </body>

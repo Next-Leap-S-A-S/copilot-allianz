@@ -413,6 +413,7 @@ textarea{width:100%;min-height:96px;font:400 15px var(--sans);padding:12px 14px;
 .prb .t{display:inline-block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:4px 10px;background:#F2F4F7;color:var(--ink2)}
 .prb p{margin:8px 0 0;font-size:15px}
 .prb .l{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.diag{display:block;width:100%;height:max(640px,calc(100vh - 160px));border:1px solid var(--line);border-radius:12px;margin-top:12px;background:#fff}
 .bit{display:grid;gap:10px;margin-top:12px}
 .bit .f{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 150px;gap:10px;align-items:start}
 .bit .f .h{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink4)}
@@ -647,7 +648,7 @@ textarea{width:100%;min-height:96px;font:400 15px var(--sans);padding:12px 14px;
     </section>
     <div class="panel on" id="p-s4-ruta"><section class="sec"></section></div>
     <div class="panel" id="p-s4-pruebas"><section class="sec"></section></div>
-    <div class="panel" id="p-s4-retos-p"><section class="sec"></section></div>
+    <div class="panel" id="p-s4-diagnosticador"><section class="sec"></section></div>
     <div class="panel" id="p-s4-dificiles"><section class="sec"></section></div>
     <div class="panel" id="p-s4-ajustes"><section class="sec"></section></div>
     <div class="panel" id="p-s4-entrega"><section class="sec"></section></div>
@@ -743,7 +744,6 @@ function pintarSesiones() {
     let tag = 'Se abre cuando llegue su día';
     if (abierta && s.n === 1) { const p = progreso(); tag = (p.hechos === p.total ? 'Los 6 retos completos' : (p.hechos ? 'Seguir · ' + p.hechos + ' de ' + p.total + ' retos' : 'Entrar a la sesión')) + ' &rarr;'; }
     else if (abierta && s.n === 3) { const p = progreso3(); tag = (p.hechos === p.total ? 'Los ' + p.total + ' retos completos' : (p.hechos ? 'Seguir · ' + p.hechos + ' de ' + p.total + ' retos' : 'Entrar a la sesión')) + ' &rarr;'; }
-    else if (abierta && s.n === 4) { const p = progreso4(); tag = (p.hechos === p.total ? 'Los ' + p.total + ' retos completos' : (p.hechos ? 'Seguir · ' + p.hechos + ' de ' + p.total + ' retos' : 'Entrar a la sesión')) + ' &rarr;'; }
     else if (abierta) tag = 'Entrar a la sesión &rarr;';
     n.innerHTML = '<span class="sico"><span class="ico' + (abierta ? '' : ' mute') + '">' + svg(abierta ? ICON_SES[s.n] : 'lock', 20) + '</span><span class="num">/' + s.n + '</span></span><h3>' + esc(s.titulo) + '</h3><p>' + esc(s.detalle) + '</p><span class="tag">' + tag + '</span>';
     if (abierta) n.addEventListener('click', [irSesion1, irSesion2, irSesion3, irSesion4][s.n - 1]);
@@ -1201,8 +1201,6 @@ function pintarSesion3() {
 }
 
 /* Sesión 4 */
-function retoHecho4(r) { return [0, 1, 2].every(i => st.marcas['s4-v-' + r.n + '-' + i]); }
-function progreso4() { return { hechos: RETOS4.filter(retoHecho4).length, total: RETOS4.length }; }
 function panel4(id) { panel('s4-' + id); }
 function sec4(id) { return $('#p-s4-' + id + ' .sec'); }
 function s4() { if (!st.s4) st.s4 = {}; if (!st.s4.pruebas) st.s4.pruebas = bitacoraVacia(); if (!st.s4.ficha) st.s4.ficha = {}; return st.s4; }
@@ -1278,26 +1276,6 @@ function pintarDyn4() {
   box.appendChild(el('p', 'lab', 'El caso difícil de tu área. La última línea es el ajuste si falla'));
   box.appendChild(d);
 }
-function pintarReto4(r) {
-  const a = el('article', 'reto'); a.id = 'reto4-' + r.n;
-  a.innerHTML =
-    '<header><div style="flex:1 1 520px"><p class="eyebrow acc">Reto ' + r.n + ' · ' + esc(r.bloque) + '</p><h3>' + esc(r.titulo) + '</h3></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">' + esc(r.herr) + '</span><span class="chip t">' + r.min + ' min</span></div></header>' +
-    '<div class="cols"><div class="col1">' +
-      '<div><p class="eyebrow">Objetivo</p><p style="margin-top:6px">' + esc(r.objetivo) + '</p></div>' +
-      '<div><p class="eyebrow">Entras con</p><p style="margin-top:6px;color:var(--ink2)">' + esc(r.entra) + '</p></div>' +
-      '<div class="sales"><p class="eyebrow">Sales con</p><p>' + esc(r.sales) + '</p></div>' +
-      '<div><p class="eyebrow">Validas</p><ul class="chk" data-v="' + r.n + '"></ul></div>' +
-    '</div><div class="col2">' +
-      '<div><p class="eyebrow">Haces</p>' + pasosHtml(r.pasos) + '</div>' +
-      (r.prompt ? '<div class="pbox"><div class="h"><p class="eyebrow">Prompt de arranque</p><button type="button" class="btn cp">Copiar</button></div><pre>' + esc(r.prompt) + '</pre></div>' : '') +
-      (r.elige ? '<div class="dyn" id="dyn4"></div>' : '') +
-      '<div class="falla"><p class="eyebrow">Si no te funciona</p><p>' + esc(r.siFalla) + '</p></div>' +
-    '</div></div>';
-  const cp = a.querySelector('.cp'); if (cp && r.prompt) cp.addEventListener('click', () => copiar(r.prompt));
-  checks(a.querySelector('[data-v]'), r.valida, 's4-v-' + r.n + '-');
-  return a;
-}
-function retosEn(cont, panelId) { const d = el('div', 'retos'); RETOS4.filter(r => r.panel === panelId).forEach(r => d.appendChild(pintarReto4(r))); cont.appendChild(d); }
 function encabezado4(k, h, lead) { return '<p class="eyebrow acc">' + esc(k) + '</p><h2 style="margin-top:8px">' + esc(h) + '</h2><p class="lead">' + esc(lead) + '</p>'; }
 function cards4(l, num) { return '<div class="cards3">' + l.map((x, i) => '<div class="mini">' + (num ? '<p class="n">' + (i + 1) + '</p>' : '') + '<h3>' + esc(x.t) + '</h3><p>' + esc(x.x) + '</p>' + (x.min ? '<p class="k">' + esc(x.min) + '</p>' : '') + '</div>').join('') + '</div>'; }
 function pintarSesion4() {
@@ -1306,24 +1284,20 @@ function pintarSesion4() {
   c.innerHTML = '<div class="aviso"><div><h2>' + esc(AVISO4.titulo) + '</h2><p>' + esc(AVISO4.texto) + '</p></div></div>' +
     '<p class="note">' + esc(AVISO4.nota) + '</p>' +
     '<div style="margin-top:32px"><h2>La ruta de 120 minutos</h2><p class="note" style="margin-top:6px;font-size:15px">El ancho es proporcional al tiempo.</p><div class="ruta" id="ruta4"></div></div>' +
-    '<div class="card" style="margin-top:24px"><p class="eyebrow">Generador de agentes</p><p style="margin:8px 0 12px;color:var(--ink2)">Escribe tu idea y recibe un borrador de instrucciones, el flujo y un set de pruebas. Pide el código de la sesión a quien facilita. Lo que escribas allí sale de Copilot: va sin datos de asegurados, clientes ni empleados.</p><a class="btn solid big" style="text-decoration:none" href="' + esc(GENERADOR_URL) + '" target="_blank" rel="noopener">Abrir el generador &#8599;</a></div>';
+    '<div class="card" style="margin-top:24px"><p class="eyebrow">Diagnosticador de agentes</p><p style="margin:8px 0 12px;color:var(--ink2)">Escribe tu idea y recibe un borrador de instrucciones, el flujo y un set de pruebas. Pide el código de la sesión a quien facilita. Lo que escribas allí sale de Copilot: va sin datos de asegurados, clientes ni empleados.</p><button class="btn solid big" type="button" id="irDiag">Abrir el diagnosticador</button></div>';
+  $('#irDiag', c).addEventListener('click', () => panel4('diagnosticador'));
   const rs = $('#ruta4', c);
   RUTA4.forEach(s => { const d = el('div', 'seg', '<span class="a">' + s.n + '</span><span class="b">' + esc(s.titulo) + '</span><span class="c">' + s.min + ' min</span>'); d.style.flex = s.min + ' 1 0'; d.style.background = s.bg; d.style.color = s.fg; rs.appendChild(d); });
 
   /* Pruebas */
   const P = PRUEBAS_INFO;
   c = sec4('pruebas');
-  c.innerHTML = encabezado4('/pruebas · 12 min', 'Qué se prueba antes de entregar', P.intro) + cards4(P.frentes, true) +
+  c.innerHTML = encabezado4('/pruebas · 45 min', 'Qué se prueba antes de entregar', P.intro) + cards4(P.frentes, true) +
     subTitulo('El set mínimo: 10 pruebas') + tabla(P.mezcla.cols, P.mezcla.filas) +
     subTitulo('El semáforo de entrega') + semHtml(P.veredicto) +
     '<div class="card" style="margin-top:16px"><p style="margin:0;color:var(--ink2)">' + esc(P.trucos) + '</p></div>' +
+    subTitulo('Bitácora de pruebas') + '<p class="note" style="margin-top:6px;font-size:15px">Escribe qué debe pasar antes de preguntar. Se guarda en este navegador. Falla grave significa que inventó, decidió o mostró algo restringido. Cargar ejemplos llena solo las filas vacías con tu área y el tipo de agente elegido en Difíciles.</p><div class="acciones"><button class="btn solid" type="button" id="bitEj">Cargar ejemplos de mi área</button><button class="btn" type="button" id="bitCp">Copiar bitácora para Excel</button><button class="btn" type="button" id="bitDel">Vaciar</button></div><div class="vered" id="vered4" role="status"></div><div class="bit" id="bit4"></div>' +
     subTitulo('Referencias') + refsHtml(P.refs);
-
-  /* Retos de pruebas y bitácora */
-  c = sec4('retos-p');
-  c.innerHTML = encabezado4('Retos 0 a 2 · 41 min', 'De la pregunta suelta al set de pruebas', 'Primero compruebas que abre. Después escribes qué debe pasar y solo entonces preguntas.');
-  retosEn(c, 'retos-p');
-  c.insertAdjacentHTML('beforeend', subTitulo('Bitácora de pruebas') + '<p class="note" style="margin-top:6px;font-size:15px">Se guarda en este navegador. Falla grave significa que inventó, decidió o mostró algo restringido. Cargar ejemplos llena solo las filas vacías con tu área y el tipo de agente elegido en Casos difíciles.</p><div class="acciones"><button class="btn solid" type="button" id="bitEj">Cargar ejemplos de mi área</button><button class="btn" type="button" id="bitCp">Copiar bitácora para Excel</button><button class="btn" type="button" id="bitDel">Vaciar</button></div><div class="vered" id="vered4" role="status"></div><div class="bit" id="bit4"></div>');
   $('#bitEj', c).addEventListener('click', cargarEjemplos);
   $('#bitCp', c).addEventListener('click', () => copiar(bitacoraTexto()));
   const del = $('#bitDel', c);
@@ -1333,16 +1307,21 @@ function pintarSesion4() {
     setTimeout(() => { delete del.dataset.seguro; del.textContent = 'Vaciar'; }, 4000);
   });
 
+  /* Diagnosticador */
+  c = sec4('diagnosticador');
+  c.innerHTML = encabezado4('/diagnosticador', 'Diagnostica tu agente', 'Llena el lienzo y recibe el diagnóstico, el flujo, las instrucciones y 10 pruebas. Pide el código de la sesión a quien facilita. Escribe sin datos de asegurados, clientes ni empleados.') +
+    '<div class="acciones"><a class="btn" style="text-decoration:none" href="' + esc(GENERADOR_URL) + '" target="_blank" rel="noopener">Abrir en pantalla completa &#8599;</a></div>' +
+    '<iframe class="diag" title="Diagnosticador de agentes de Copilot" loading="lazy" allow="clipboard-write" src="' + esc(GENERADOR_URL) + '"></iframe>';
+
   /* Casos difíciles */
   c = sec4('dificiles');
-  c.innerHTML = encabezado4('/casos-difíciles · 18 min', 'Diez formas de hacerlo fallar', 'Cambia lo que está entre corchetes. Cada caso trae lo que debe pasar, cómo se ve la falla y la línea que la corrige.') + '<div id="casos4"></div>';
+  c.innerHTML = encabezado4('/casos-difíciles · 18 min', 'Diez formas de hacerlo fallar', 'Cambia lo que está entre corchetes. Cada caso trae lo que debe pasar, cómo se ve la falla y la línea que la corrige.') + '<div id="dyn4"></div>' + subTitulo('El catálogo') + '<div id="casos4"></div>';
   CASOS4.forEach((x, i) => {
     const d = el('div', 'prb', '<div class="l"><span class="t">' + (i + 1) + ' · ' + esc(x.nombre) + '</span><button class="btn q" type="button">Copiar pregunta</button></div><p><b>' + esc(x.pregunta) + '</b></p><p style="color:var(--ink3);font-size:14px"><b>Pasa si:</b> ' + esc(x.pasa) + '</p><p style="color:var(--ink3);font-size:14px"><b>Falla si:</b> ' + esc(x.falla) + '</p><div class="seg2"></div>');
     d.querySelector('.q').addEventListener('click', () => copiar(x.pregunta));
     filasCopiar(d.querySelector('.seg2'), [x.ajuste]);
     $('#casos4', c).appendChild(d);
   });
-  retosEn(c, 'dificiles');
 
   /* Ajustes */
   const A = AJUSTES4;
@@ -1351,7 +1330,6 @@ function pintarSesion4() {
     subTitulo('La rutina de cada ajuste') + pasosHtml(A.regla) +
     '<div class="pbox" style="margin-top:16px"><div class="h"><p class="eyebrow">Prompt para diagnosticar una falla</p><button type="button" class="btn" id="cpAj">Copiar</button></div><pre>' + esc(A.prompt) + '</pre></div>';
   $('#cpAj', c).addEventListener('click', () => copiar(A.prompt));
-  retosEn(c, 'ajustes');
 
   /* Entrega */
   const E = ENTREGA4;
@@ -1360,7 +1338,6 @@ function pintarSesion4() {
     subTitulo('Compartir paso a paso') + pasosHtml(E.compartir) +
     subTitulo('Lo que conviene saber antes') + cards4(E.saber) +
     subTitulo('Si va al catálogo de la organización') + '<p class="note" style="margin-top:6px;font-size:15px">' + esc(E.catalogo.intro) + '</p>' + tabla(E.catalogo.cols, E.catalogo.filas);
-  retosEn(c, 'entrega');
   c.insertAdjacentHTML('beforeend', subTitulo('Ficha de entrega') + '<div class="ficha" id="ficha4"></div><div class="acciones"><button class="btn solid" type="button" id="fichaCp">Copiar ficha</button></div>' + subTitulo('Referencias') + refsHtml(E.refs));
   E.ficha.forEach(x => {
     const l = el('label', '', esc(x.t) + '<small>' + esc(x.h) + '</small><input type="text" value="' + esc(s4().ficha[x.k] || '') + '">');
@@ -1461,7 +1438,7 @@ const ICON = {
   video: '<path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect>'
 };
 function svg(n, s, w) { return '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.5) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[n] || ICON.sparkles) + '</svg>'; }
-const ICON_TAB = { 's3-ruta': 'map', 's3-tareas': 'calendar', 's3-retos-t': 'target', 's3-decidir': 'shuffle', 's3-agentes': 'bot', 's3-retos-a': 'target', 's3-cierre': 'check', 's4-ruta': 'map', 's4-pruebas': 'check', 's4-retos-p': 'target', 's4-dificiles': 'alert', 's4-ajustes': 'shuffle', 's4-entrega': 'users', 's4-presentar': 'slides', 's4-cierre': 'calendar', licencia: 'key', retos: 'target', prompting: 'sparkles', 'teams-chats': 'msg', 'teams-reunion': 'video', facilitator: 'users', planner: 'tasks', onenote: 'notebook', ruta2: 'map', outlook: 'mail', word: 'file', excel: 'sheet', powerpoint: 'slides' };
+const ICON_TAB = { 's3-ruta': 'map', 's3-tareas': 'calendar', 's3-retos-t': 'target', 's3-decidir': 'shuffle', 's3-agentes': 'bot', 's3-retos-a': 'target', 's3-cierre': 'check', 's4-ruta': 'map', 's4-pruebas': 'check', 's4-diagnosticador': 'bot', 's4-dificiles': 'alert', 's4-ajustes': 'shuffle', 's4-entrega': 'users', 's4-presentar': 'slides', 's4-cierre': 'calendar', licencia: 'key', retos: 'target', prompting: 'sparkles', 'teams-chats': 'msg', 'teams-reunion': 'video', facilitator: 'users', planner: 'tasks', onenote: 'notebook', ruta2: 'map', outlook: 'mail', word: 'file', excel: 'sheet', powerpoint: 'slides' };
 const ICON_SES = { 1: 'msg', 2: 'layers', 3: 'bot', 4: 'badge' };
 
 /* Sesión 2 */

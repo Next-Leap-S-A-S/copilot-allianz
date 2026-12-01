@@ -3,16 +3,16 @@ const GENERADOR_URL = "https://next-leap-s-a-s.github.io/agentes-copilot-allianz
 const RUTA4 = [
   { n: "01", titulo: "Retoma tu agente", min: 8, bg: "#1D4ED8", fg: "#FFFFFF" },
   { n: "02", titulo: "Cómo se prueba", min: 12, bg: "#DCE6FD", fg: "#1E3A8A" },
-  { n: "03", titulo: "Reto 1 · Set de pruebas", min: 15, bg: "#1D4ED8", fg: "#FFFFFF" },
-  { n: "04", titulo: "Reto 2 · Corre y califica", min: 18, bg: "#DCE6FD", fg: "#1E3A8A" },
-  { n: "05", titulo: "Reto 3 · Casos difíciles", min: 18, bg: "#C14C78", fg: "#FFFFFF" },
-  { n: "06", titulo: "Reto 4 · Ajusta y repite", min: 15, bg: "#F6D5E2", fg: "#8A1D4A" },
-  { n: "07", titulo: "Reto 5 · Comparte y entrega", min: 12, bg: "#C14C78", fg: "#FFFFFF" },
+  { n: "03", titulo: "Set de pruebas", min: 15, bg: "#1D4ED8", fg: "#FFFFFF" },
+  { n: "04", titulo: "Corre y califica", min: 18, bg: "#DCE6FD", fg: "#1E3A8A" },
+  { n: "05", titulo: "Casos difíciles", min: 18, bg: "#C14C78", fg: "#FFFFFF" },
+  { n: "06", titulo: "Ajusta y repite", min: 15, bg: "#F6D5E2", fg: "#8A1D4A" },
+  { n: "07", titulo: "Comparte y entrega", min: 12, bg: "#C14C78", fg: "#FFFFFF" },
   { n: "08", titulo: "Presentación por área", min: 18, bg: "#F6D5E2", fg: "#8A1D4A" },
   { n: "09", titulo: "Cierre", min: 4, bg: "#E5E7EB", fg: "#374151" }
 ];
 
-const PANELES4 = [["s4-ruta", "Ruta"], ["s4-pruebas", "Pruebas"], ["s4-retos-p", "Retos"], ["s4-dificiles", "Difíciles"], ["s4-ajustes", "Ajustes"], ["s4-entrega", "Entrega"], ["s4-presentar", "Presentar"], ["s4-cierre", "Cierre"]];
+const PANELES4 = [["s4-ruta", "Ruta"], ["s4-pruebas", "Pruebas"], ["s4-diagnosticador", "Diagnosticador"], ["s4-dificiles", "Difíciles"], ["s4-ajustes", "Ajustes"], ["s4-entrega", "Entrega"], ["s4-presentar", "Presentar"], ["s4-cierre", "Cierre"]];
 
 const AVISO4 = {
   titulo: "Hoy no se construye, se intenta romper",

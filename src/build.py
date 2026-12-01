@@ -134,7 +134,7 @@ def main():
     areas3 = sorted((SRC / "areas3").glob("*.js"))
     js += "\n\n" + "\n\n".join(f.read_text(encoding="utf-8").strip() for f in areas3)
 
-    for nombre in ("sesion4.js", "retos4.js", "casos4.js"):
+    for nombre in ("sesion4.js", "casos4.js"):
         js += "\n\n" + (SRC / nombre).read_text(encoding="utf-8").strip()
 
     problems, n_rci = check_data(js)

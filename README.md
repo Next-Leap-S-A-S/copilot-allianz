@@ -7,7 +7,7 @@ Página con entrada (nombre y área), cuatro recuadros de sesión y la sesión 1
 Se edita en `src/` y se genera con `python3 src/build.py`, que revisa las reglas de redacción y escribe `index.html` como un único archivo:
 
 - `template.html`: marcado, estilos y lógica.
-- `sesion4.js`, `retos4.js`, `casos4.js`: sesión 4, pruebas y entrega (bitácora, casos difíciles por área y ficha). Enlaza al generador `agentes-copilot-allianz-web`.
+- `sesion4.js`, `casos4.js`: sesión 4, pruebas y entrega (bitácora, casos difíciles por área y ficha). La pestaña Diagnosticador muestra la página de `agentes-copilot-allianz-web`.
 - `sesion1.js`: áreas, sesiones, licencias.
 - `retos.js`: los 6 retos y sus ejemplos de pantalla.
 - `secciones/*.js`: prompt base por área para cada herramienta.

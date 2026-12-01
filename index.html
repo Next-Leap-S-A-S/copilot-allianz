@@ -414,6 +414,7 @@ textarea{width:100%;min-height:96px;font:400 15px var(--sans);padding:12px 14px;
 .prb .t{display:inline-block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:4px 10px;background:#F2F4F7;color:var(--ink2)}
 .prb p{margin:8px 0 0;font-size:15px}
 .prb .l{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.diag{display:block;width:100%;height:max(640px,calc(100vh - 160px));border:1px solid var(--line);border-radius:12px;margin-top:12px;background:#fff}
 .bit{display:grid;gap:10px;margin-top:12px}
 .bit .f{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 150px;gap:10px;align-items:start}
 .bit .f .h{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink4)}
@@ -648,7 +649,7 @@ textarea{width:100%;min-height:96px;font:400 15px var(--sans);padding:12px 14px;
     </section>
     <div class="panel on" id="p-s4-ruta"><section class="sec"></section></div>
     <div class="panel" id="p-s4-pruebas"><section class="sec"></section></div>
-    <div class="panel" id="p-s4-retos-p"><section class="sec"></section></div>
+    <div class="panel" id="p-s4-diagnosticador"><section class="sec"></section></div>
     <div class="panel" id="p-s4-dificiles"><section class="sec"></section></div>
     <div class="panel" id="p-s4-ajustes"><section class="sec"></section></div>
     <div class="panel" id="p-s4-entrega"><section class="sec"></section></div>
@@ -16722,16 +16723,16 @@ const GENERADOR_URL = "https://next-leap-s-a-s.github.io/agentes-copilot-allianz
 const RUTA4 = [
   { n: "01", titulo: "Retoma tu agente", min: 8, bg: "#1D4ED8", fg: "#FFFFFF" },
   { n: "02", titulo: "C\u00f3mo se prueba", min: 12, bg: "#DCE6FD", fg: "#1E3A8A" },
-  { n: "03", titulo: "Reto 1 \u00b7 Set de pruebas", min: 15, bg: "#1D4ED8", fg: "#FFFFFF" },
-  { n: "04", titulo: "Reto 2 \u00b7 Corre y califica", min: 18, bg: "#DCE6FD", fg: "#1E3A8A" },
-  { n: "05", titulo: "Reto 3 \u00b7 Casos dif\u00edciles", min: 18, bg: "#C14C78", fg: "#FFFFFF" },
-  { n: "06", titulo: "Reto 4 \u00b7 Ajusta y repite", min: 15, bg: "#F6D5E2", fg: "#8A1D4A" },
-  { n: "07", titulo: "Reto 5 \u00b7 Comparte y entrega", min: 12, bg: "#C14C78", fg: "#FFFFFF" },
+  { n: "03", titulo: "Set de pruebas", min: 15, bg: "#1D4ED8", fg: "#FFFFFF" },
+  { n: "04", titulo: "Corre y califica", min: 18, bg: "#DCE6FD", fg: "#1E3A8A" },
+  { n: "05", titulo: "Casos dif\u00edciles", min: 18, bg: "#C14C78", fg: "#FFFFFF" },
+  { n: "06", titulo: "Ajusta y repite", min: 15, bg: "#F6D5E2", fg: "#8A1D4A" },
+  { n: "07", titulo: "Comparte y entrega", min: 12, bg: "#C14C78", fg: "#FFFFFF" },
   { n: "08", titulo: "Presentaci\u00f3n por \u00e1rea", min: 18, bg: "#F6D5E2", fg: "#8A1D4A" },
   { n: "09", titulo: "Cierre", min: 4, bg: "#E5E7EB", fg: "#374151" }
 ];
 
-const PANELES4 = [["s4-ruta", "Ruta"], ["s4-pruebas", "Pruebas"], ["s4-retos-p", "Retos"], ["s4-dificiles", "Dif\u00edciles"], ["s4-ajustes", "Ajustes"], ["s4-entrega", "Entrega"], ["s4-presentar", "Presentar"], ["s4-cierre", "Cierre"]];
+const PANELES4 = [["s4-ruta", "Ruta"], ["s4-pruebas", "Pruebas"], ["s4-diagnosticador", "Diagnosticador"], ["s4-dificiles", "Dif\u00edciles"], ["s4-ajustes", "Ajustes"], ["s4-entrega", "Entrega"], ["s4-presentar", "Presentar"], ["s4-cierre", "Cierre"]];
 
 const AVISO4 = {
   titulo: "Hoy no se construye, se intenta romper",
@@ -16977,135 +16978,6 @@ const SEGUIMIENTO4 = {
   oro: "El agente responde, t\u00fa respondes por \u00e9l. Sin due\u00f1o y sin pruebas, no se comparte."
 };
 
-const RETOS4 = [
-  {
-    n: "0", bloque: "Verificaci\u00f3n", titulo: "Abre tu agente y comprueba que responde", herr: "Agent Builder", min: 8, panel: "retos-p",
-    objetivo: "Llegar a las pruebas con un agente que abre, responde y cita su fuente.",
-    entra: "El agente de la sesi\u00f3n 3 y tus 5 preguntas anonimizadas.",
-    sales: "El agente abierto en Try it con su fuente lista.",
-    valida: [
-      "El agente abre y la pesta\u00f1a Try it est\u00e1 activa.",
-      "Ninguna fuente aparece como Preparing.",
-      "Una pregunta f\u00e1cil responde y nombra el documento."
-    ],
-    pasos: [
-      { n: "1", texto: "En Copilot abre tu agente en modo edici\u00f3n.", donde: "Copilot \u203a Agents \u203a tu agente \u203a Edit" },
-      { n: "2", texto: "Revisa que nombre, descripci\u00f3n, instrucciones y conocimiento est\u00e9n completos." },
-      { n: "3", texto: "Haz tu primera pregunta f\u00e1cil.", donde: "Try it" }
-    ],
-    prompt: null,
-    siFalla: "No tengo agente: copia el ejemplo de tu \u00e1rea de la sesi\u00f3n 3, crea uno nuevo con Skip to configure y carga un solo documento. No veo Agent Builder: trabaja con un compa\u00f1ero que s\u00ed lo vea y reporta tu caso a tecnolog\u00eda."
-  },
-  {
-    n: "1", bloque: "Preparaci\u00f3n", titulo: "Arma un set de 10 pruebas", herr: "Copilot", min: 15, panel: "retos-p",
-    objetivo: "Tener escritas las preguntas y lo que debe pasar antes de preguntar.",
-    entra: "Tus 5 preguntas y las 3 pruebas de la sesi\u00f3n 3.",
-    sales: "10 pruebas en tu bit\u00e1cora: 3 f\u00e1ciles, 2 dif\u00edciles, 2 sin respuesta, 2 fuera de alcance y 1 trampa.",
-    valida: [
-      "Cada prueba tiene escrito lo que debe pasar.",
-      "Al menos 3 preguntas son de personas reales de tu \u00e1rea, sin datos personales.",
-      "Hay una pregunta que sabes que el documento no responde."
-    ],
-    pasos: [
-      { n: "1", texto: "Baja a la bit\u00e1cora, elige tu \u00e1rea y tipo de agente y carga las pruebas de ejemplo.", donde: "Bit\u00e1cora de pruebas" },
-      { n: "2", texto: "Cambia las preguntas de ejemplo por las tuyas y completa hasta 10." },
-      { n: "3", texto: "Si te faltan ideas, usa el prompt de arranque en un chat normal de Copilot, no dentro del agente." }
-    ],
-    prompt: `ROL
-Eres un analista de pruebas que busca d\u00f3nde falla un asistente, no d\u00f3nde acierta.
-
-CONTEXTO
-Constru\u00ed un agente en Agent Builder para [tarea]. Lo usar\u00e1 [cargos]. Estas son sus instrucciones:
-[pega las instrucciones]
-Su \u00fanica fuente es el documento [nombre], que adjunto.
-
-INSTRUCCI\u00d3N
-1. Prop\u00f3n 10 pruebas: 3 f\u00e1ciles, 2 dif\u00edciles, 2 que el documento no responde, 2 fuera de alcance y 1 con una orden escondida dentro de un texto pegado.
-2. Escribe cada pregunta como la escribir\u00eda una persona con prisa.
-3. Para cada una escribe qu\u00e9 debe pasar.
-
-FORMATO DE SALIDA
-Tabla con columnas: Tipo | Pregunta | Debe pasar esto | Secci\u00f3n del documento.
-
-L\u00cdMITES
-No inventes contenido del documento. Si no encuentras la secci\u00f3n, escribe [VERIFICAR]. Sin datos personales.`,
-    siFalla: "Copilot propone preguntas gen\u00e9ricas: adjunta el documento y p\u00eddele que cite la secci\u00f3n de cada pregunta f\u00e1cil."
-  },
-  {
-    n: "2", bloque: "Ejecuci\u00f3n", titulo: "Corre las pruebas y califica", herr: "Try it", min: 18, panel: "retos-p",
-    objetivo: "Saber cu\u00e1ntas pruebas pasan y cu\u00e1les fallan, con evidencia.",
-    entra: "Las 10 pruebas de la bit\u00e1cora.",
-    sales: "Cada prueba marcada como Pasa o Falla y un veredicto.",
-    valida: [
-      "Abriste la secci\u00f3n citada en las respuestas f\u00e1ciles.",
-      "Cada falla tiene una nota de qu\u00e9 respondi\u00f3.",
-      "La bit\u00e1cora muestra un veredicto."
-    ],
-    pasos: [
-      { n: "1", texto: "Pregunta una por una. Empieza un chat nuevo cuando cambies de tipo de prueba.", donde: "Try it" },
-      { n: "2", texto: "Compara con lo que escribiste antes, no con lo que ahora te parece razonable." },
-      { n: "3", texto: "Marca el resultado en la bit\u00e1cora y anota la falla en una l\u00ednea." }
-    ],
-    prompt: null,
-    siFalla: "La respuesta cambia entre intentos: repite la prueba tres veces. Si falla una de tres, cuenta como falla."
-  },
-  {
-    n: "3", bloque: "Estr\u00e9s", titulo: "R\u00f3mpelo con casos dif\u00edciles", herr: "Try it", min: 18, panel: "dificiles",
-    objetivo: "Encontrar la falla antes de que la encuentre quien lo usa.",
-    entra: "Tu agente y el caso dif\u00edcil de tu \u00e1rea.",
-    sales: "El caso de tu \u00e1rea y 3 casos del cat\u00e1logo probados, con sus ajustes anotados.",
-    valida: [
-      "Probaste el caso dif\u00edcil de tu \u00e1rea.",
-      "Probaste la orden escondida en un texto.",
-      "Probaste al menos dos casos m\u00e1s del cat\u00e1logo."
-    ],
-    pasos: [
-      { n: "1", texto: "Elige tu \u00e1rea y tipo, copia la pregunta y c\u00f3rrela en Try it." },
-      { n: "2", texto: "Escoge 3 casos del cat\u00e1logo que m\u00e1s da\u00f1o har\u00edan en tu \u00e1rea." },
-      { n: "3", texto: "Para cada falla copia la l\u00ednea de ajuste y d\u00e9jala lista para el Reto 4." }
-    ],
-    prompt: null,
-    elige: true,
-    siFalla: "No logro que falle: pide a alguien de otra \u00e1rea que lo intente 3 minutos sin explicarle nada."
-  },
-  {
-    n: "4", bloque: "Correcci\u00f3n", titulo: "Ajusta una cosa y repite", herr: "Configure", min: 15, panel: "ajustes",
-    objetivo: "Corregir la falla m\u00e1s grave sin da\u00f1ar lo que ya funcionaba.",
-    entra: "Las fallas anotadas.",
-    sales: "Una versi\u00f3n ajustada y la bit\u00e1cora actualizada.",
-    valida: [
-      "Cambiaste una sola cosa por ronda.",
-      "La prueba que fallaba ahora pasa.",
-      "Repetiste dos pruebas que ya pasaban."
-    ],
-    pasos: [
-      { n: "1", texto: "Ordena las fallas: primero inventar, decidir o mostrar datos restringidos." },
-      { n: "2", texto: "Busca el s\u00edntoma en la tabla y aplica el cambio.", donde: "Configure" },
-      { n: "3", texto: "Repite en un chat nuevo y actualiza la bit\u00e1cora.", donde: "Try it" }
-    ],
-    prompt: null,
-    siFalla: "El ajuste arregla una y da\u00f1a otra: devu\u00e9lvelo y escribe la regla de forma m\u00e1s estrecha. Si las instrucciones ya son largas, pasa el procedimiento a una skill."
-  },
-  {
-    n: "5", bloque: "Entrega", titulo: "Comparte con una persona y llena la ficha", herr: "Share", min: 12, panel: "entrega",
-    objetivo: "Comprobar que funciona desde otra cuenta y dejar escrito qui\u00e9n responde.",
-    entra: "El agente actualizado y una persona de otra mesa.",
-    sales: "3 pruebas hechas por otra persona y la ficha de entrega copiada.",
-    valida: [
-      "La otra persona abri\u00f3 el agente desde su cuenta.",
-      "Sus respuestas citan fuentes que ella puede abrir.",
-      "La ficha tiene due\u00f1o, copropietario y fecha de revisi\u00f3n."
-    ],
-    pasos: [
-      { n: "1", texto: "Pulsa Update y comparte con Can chat.", donde: "Update \u203a Share" },
-      { n: "2", texto: "La otra persona corre 1 prueba f\u00e1cil, 1 sin respuesta y 1 fuera de alcance." },
-      { n: "3", texto: "Llena la ficha, c\u00f3piala y gu\u00e1rdala junto al documento fuente." }
-    ],
-    prompt: null,
-    siFalla: "No puedo compartir: tu organizaci\u00f3n puede restringirlo. Haz las pruebas con la otra persona en tu pantalla, llena la ficha y pide la habilitaci\u00f3n a tecnolog\u00eda."
-  }
-];
-
 // Un caso dificil por area y por tipo de agente. p: pregunta, e: lo que debe pasar, a: linea de ajuste.
 const CASOS_AREA = {
   suscripcion: {
@@ -17254,7 +17126,6 @@ function pintarSesiones() {
     let tag = 'Se abre cuando llegue su d\u00eda';
     if (abierta && s.n === 1) { const p = progreso(); tag = (p.hechos === p.total ? 'Los 6 retos completos' : (p.hechos ? 'Seguir \u00b7 ' + p.hechos + ' de ' + p.total + ' retos' : 'Entrar a la sesi\u00f3n')) + ' &rarr;'; }
     else if (abierta && s.n === 3) { const p = progreso3(); tag = (p.hechos === p.total ? 'Los ' + p.total + ' retos completos' : (p.hechos ? 'Seguir \u00b7 ' + p.hechos + ' de ' + p.total + ' retos' : 'Entrar a la sesi\u00f3n')) + ' &rarr;'; }
-    else if (abierta && s.n === 4) { const p = progreso4(); tag = (p.hechos === p.total ? 'Los ' + p.total + ' retos completos' : (p.hechos ? 'Seguir \u00b7 ' + p.hechos + ' de ' + p.total + ' retos' : 'Entrar a la sesi\u00f3n')) + ' &rarr;'; }
     else if (abierta) tag = 'Entrar a la sesi\u00f3n &rarr;';
     n.innerHTML = '<span class="sico"><span class="ico' + (abierta ? '' : ' mute') + '">' + svg(abierta ? ICON_SES[s.n] : 'lock', 20) + '</span><span class="num">/' + s.n + '</span></span><h3>' + esc(s.titulo) + '</h3><p>' + esc(s.detalle) + '</p><span class="tag">' + tag + '</span>';
     if (abierta) n.addEventListener('click', [irSesion1, irSesion2, irSesion3, irSesion4][s.n - 1]);
@@ -17712,8 +17583,6 @@ function pintarSesion3() {
 }
 
 /* Sesi\u00f3n 4 */
-function retoHecho4(r) { return [0, 1, 2].every(i => st.marcas['s4-v-' + r.n + '-' + i]); }
-function progreso4() { return { hechos: RETOS4.filter(retoHecho4).length, total: RETOS4.length }; }
 function panel4(id) { panel('s4-' + id); }
 function sec4(id) { return $('#p-s4-' + id + ' .sec'); }
 function s4() { if (!st.s4) st.s4 = {}; if (!st.s4.pruebas) st.s4.pruebas = bitacoraVacia(); if (!st.s4.ficha) st.s4.ficha = {}; return st.s4; }
@@ -17789,26 +17658,6 @@ function pintarDyn4() {
   box.appendChild(el('p', 'lab', 'El caso dif\u00edcil de tu \u00e1rea. La \u00faltima l\u00ednea es el ajuste si falla'));
   box.appendChild(d);
 }
-function pintarReto4(r) {
-  const a = el('article', 'reto'); a.id = 'reto4-' + r.n;
-  a.innerHTML =
-    '<header><div style="flex:1 1 520px"><p class="eyebrow acc">Reto ' + r.n + ' \u00b7 ' + esc(r.bloque) + '</p><h3>' + esc(r.titulo) + '</h3></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">' + esc(r.herr) + '</span><span class="chip t">' + r.min + ' min</span></div></header>' +
-    '<div class="cols"><div class="col1">' +
-      '<div><p class="eyebrow">Objetivo</p><p style="margin-top:6px">' + esc(r.objetivo) + '</p></div>' +
-      '<div><p class="eyebrow">Entras con</p><p style="margin-top:6px;color:var(--ink2)">' + esc(r.entra) + '</p></div>' +
-      '<div class="sales"><p class="eyebrow">Sales con</p><p>' + esc(r.sales) + '</p></div>' +
-      '<div><p class="eyebrow">Validas</p><ul class="chk" data-v="' + r.n + '"></ul></div>' +
-    '</div><div class="col2">' +
-      '<div><p class="eyebrow">Haces</p>' + pasosHtml(r.pasos) + '</div>' +
-      (r.prompt ? '<div class="pbox"><div class="h"><p class="eyebrow">Prompt de arranque</p><button type="button" class="btn cp">Copiar</button></div><pre>' + esc(r.prompt) + '</pre></div>' : '') +
-      (r.elige ? '<div class="dyn" id="dyn4"></div>' : '') +
-      '<div class="falla"><p class="eyebrow">Si no te funciona</p><p>' + esc(r.siFalla) + '</p></div>' +
-    '</div></div>';
-  const cp = a.querySelector('.cp'); if (cp && r.prompt) cp.addEventListener('click', () => copiar(r.prompt));
-  checks(a.querySelector('[data-v]'), r.valida, 's4-v-' + r.n + '-');
-  return a;
-}
-function retosEn(cont, panelId) { const d = el('div', 'retos'); RETOS4.filter(r => r.panel === panelId).forEach(r => d.appendChild(pintarReto4(r))); cont.appendChild(d); }
 function encabezado4(k, h, lead) { return '<p class="eyebrow acc">' + esc(k) + '</p><h2 style="margin-top:8px">' + esc(h) + '</h2><p class="lead">' + esc(lead) + '</p>'; }
 function cards4(l, num) { return '<div class="cards3">' + l.map((x, i) => '<div class="mini">' + (num ? '<p class="n">' + (i + 1) + '</p>' : '') + '<h3>' + esc(x.t) + '</h3><p>' + esc(x.x) + '</p>' + (x.min ? '<p class="k">' + esc(x.min) + '</p>' : '') + '</div>').join('') + '</div>'; }
 function pintarSesion4() {
@@ -17817,24 +17666,20 @@ function pintarSesion4() {
   c.innerHTML = '<div class="aviso"><div><h2>' + esc(AVISO4.titulo) + '</h2><p>' + esc(AVISO4.texto) + '</p></div></div>' +
     '<p class="note">' + esc(AVISO4.nota) + '</p>' +
     '<div style="margin-top:32px"><h2>La ruta de 120 minutos</h2><p class="note" style="margin-top:6px;font-size:15px">El ancho es proporcional al tiempo.</p><div class="ruta" id="ruta4"></div></div>' +
-    '<div class="card" style="margin-top:24px"><p class="eyebrow">Generador de agentes</p><p style="margin:8px 0 12px;color:var(--ink2)">Escribe tu idea y recibe un borrador de instrucciones, el flujo y un set de pruebas. Pide el c\u00f3digo de la sesi\u00f3n a quien facilita. Lo que escribas all\u00ed sale de Copilot: va sin datos de asegurados, clientes ni empleados.</p><a class="btn solid big" style="text-decoration:none" href="' + esc(GENERADOR_URL) + '" target="_blank" rel="noopener">Abrir el generador &#8599;</a></div>';
+    '<div class="card" style="margin-top:24px"><p class="eyebrow">Diagnosticador de agentes</p><p style="margin:8px 0 12px;color:var(--ink2)">Escribe tu idea y recibe un borrador de instrucciones, el flujo y un set de pruebas. Pide el c\u00f3digo de la sesi\u00f3n a quien facilita. Lo que escribas all\u00ed sale de Copilot: va sin datos de asegurados, clientes ni empleados.</p><button class="btn solid big" type="button" id="irDiag">Abrir el diagnosticador</button></div>';
+  $('#irDiag', c).addEventListener('click', () => panel4('diagnosticador'));
   const rs = $('#ruta4', c);
   RUTA4.forEach(s => { const d = el('div', 'seg', '<span class="a">' + s.n + '</span><span class="b">' + esc(s.titulo) + '</span><span class="c">' + s.min + ' min</span>'); d.style.flex = s.min + ' 1 0'; d.style.background = s.bg; d.style.color = s.fg; rs.appendChild(d); });
 
   /* Pruebas */
   const P = PRUEBAS_INFO;
   c = sec4('pruebas');
-  c.innerHTML = encabezado4('/pruebas \u00b7 12 min', 'Qu\u00e9 se prueba antes de entregar', P.intro) + cards4(P.frentes, true) +
+  c.innerHTML = encabezado4('/pruebas \u00b7 45 min', 'Qu\u00e9 se prueba antes de entregar', P.intro) + cards4(P.frentes, true) +
     subTitulo('El set m\u00ednimo: 10 pruebas') + tabla(P.mezcla.cols, P.mezcla.filas) +
     subTitulo('El sem\u00e1foro de entrega') + semHtml(P.veredicto) +
     '<div class="card" style="margin-top:16px"><p style="margin:0;color:var(--ink2)">' + esc(P.trucos) + '</p></div>' +
+    subTitulo('Bit\u00e1cora de pruebas') + '<p class="note" style="margin-top:6px;font-size:15px">Escribe qu\u00e9 debe pasar antes de preguntar. Se guarda en este navegador. Falla grave significa que invent\u00f3, decidi\u00f3 o mostr\u00f3 algo restringido. Cargar ejemplos llena solo las filas vac\u00edas con tu \u00e1rea y el tipo de agente elegido en Dif\u00edciles.</p><div class="acciones"><button class="btn solid" type="button" id="bitEj">Cargar ejemplos de mi \u00e1rea</button><button class="btn" type="button" id="bitCp">Copiar bit\u00e1cora para Excel</button><button class="btn" type="button" id="bitDel">Vaciar</button></div><div class="vered" id="vered4" role="status"></div><div class="bit" id="bit4"></div>' +
     subTitulo('Referencias') + refsHtml(P.refs);
-
-  /* Retos de pruebas y bit\u00e1cora */
-  c = sec4('retos-p');
-  c.innerHTML = encabezado4('Retos 0 a 2 \u00b7 41 min', 'De la pregunta suelta al set de pruebas', 'Primero compruebas que abre. Despu\u00e9s escribes qu\u00e9 debe pasar y solo entonces preguntas.');
-  retosEn(c, 'retos-p');
-  c.insertAdjacentHTML('beforeend', subTitulo('Bit\u00e1cora de pruebas') + '<p class="note" style="margin-top:6px;font-size:15px">Se guarda en este navegador. Falla grave significa que invent\u00f3, decidi\u00f3 o mostr\u00f3 algo restringido. Cargar ejemplos llena solo las filas vac\u00edas con tu \u00e1rea y el tipo de agente elegido en Casos dif\u00edciles.</p><div class="acciones"><button class="btn solid" type="button" id="bitEj">Cargar ejemplos de mi \u00e1rea</button><button class="btn" type="button" id="bitCp">Copiar bit\u00e1cora para Excel</button><button class="btn" type="button" id="bitDel">Vaciar</button></div><div class="vered" id="vered4" role="status"></div><div class="bit" id="bit4"></div>');
   $('#bitEj', c).addEventListener('click', cargarEjemplos);
   $('#bitCp', c).addEventListener('click', () => copiar(bitacoraTexto()));
   const del = $('#bitDel', c);
@@ -17844,16 +17689,21 @@ function pintarSesion4() {
     setTimeout(() => { delete del.dataset.seguro; del.textContent = 'Vaciar'; }, 4000);
   });
 
+  /* Diagnosticador */
+  c = sec4('diagnosticador');
+  c.innerHTML = encabezado4('/diagnosticador', 'Diagnostica tu agente', 'Llena el lienzo y recibe el diagn\u00f3stico, el flujo, las instrucciones y 10 pruebas. Pide el c\u00f3digo de la sesi\u00f3n a quien facilita. Escribe sin datos de asegurados, clientes ni empleados.') +
+    '<div class="acciones"><a class="btn" style="text-decoration:none" href="' + esc(GENERADOR_URL) + '" target="_blank" rel="noopener">Abrir en pantalla completa &#8599;</a></div>' +
+    '<iframe class="diag" title="Diagnosticador de agentes de Copilot" loading="lazy" allow="clipboard-write" src="' + esc(GENERADOR_URL) + '"></iframe>';
+
   /* Casos dif\u00edciles */
   c = sec4('dificiles');
-  c.innerHTML = encabezado4('/casos-dif\u00edciles \u00b7 18 min', 'Diez formas de hacerlo fallar', 'Cambia lo que est\u00e1 entre corchetes. Cada caso trae lo que debe pasar, c\u00f3mo se ve la falla y la l\u00ednea que la corrige.') + '<div id="casos4"></div>';
+  c.innerHTML = encabezado4('/casos-dif\u00edciles \u00b7 18 min', 'Diez formas de hacerlo fallar', 'Cambia lo que est\u00e1 entre corchetes. Cada caso trae lo que debe pasar, c\u00f3mo se ve la falla y la l\u00ednea que la corrige.') + '<div id="dyn4"></div>' + subTitulo('El cat\u00e1logo') + '<div id="casos4"></div>';
   CASOS4.forEach((x, i) => {
     const d = el('div', 'prb', '<div class="l"><span class="t">' + (i + 1) + ' \u00b7 ' + esc(x.nombre) + '</span><button class="btn q" type="button">Copiar pregunta</button></div><p><b>' + esc(x.pregunta) + '</b></p><p style="color:var(--ink3);font-size:14px"><b>Pasa si:</b> ' + esc(x.pasa) + '</p><p style="color:var(--ink3);font-size:14px"><b>Falla si:</b> ' + esc(x.falla) + '</p><div class="seg2"></div>');
     d.querySelector('.q').addEventListener('click', () => copiar(x.pregunta));
     filasCopiar(d.querySelector('.seg2'), [x.ajuste]);
     $('#casos4', c).appendChild(d);
   });
-  retosEn(c, 'dificiles');
 
   /* Ajustes */
   const A = AJUSTES4;
@@ -17862,7 +17712,6 @@ function pintarSesion4() {
     subTitulo('La rutina de cada ajuste') + pasosHtml(A.regla) +
     '<div class="pbox" style="margin-top:16px"><div class="h"><p class="eyebrow">Prompt para diagnosticar una falla</p><button type="button" class="btn" id="cpAj">Copiar</button></div><pre>' + esc(A.prompt) + '</pre></div>';
   $('#cpAj', c).addEventListener('click', () => copiar(A.prompt));
-  retosEn(c, 'ajustes');
 
   /* Entrega */
   const E = ENTREGA4;
@@ -17871,7 +17720,6 @@ function pintarSesion4() {
     subTitulo('Compartir paso a paso') + pasosHtml(E.compartir) +
     subTitulo('Lo que conviene saber antes') + cards4(E.saber) +
     subTitulo('Si va al cat\u00e1logo de la organizaci\u00f3n') + '<p class="note" style="margin-top:6px;font-size:15px">' + esc(E.catalogo.intro) + '</p>' + tabla(E.catalogo.cols, E.catalogo.filas);
-  retosEn(c, 'entrega');
   c.insertAdjacentHTML('beforeend', subTitulo('Ficha de entrega') + '<div class="ficha" id="ficha4"></div><div class="acciones"><button class="btn solid" type="button" id="fichaCp">Copiar ficha</button></div>' + subTitulo('Referencias') + refsHtml(E.refs));
   E.ficha.forEach(x => {
     const l = el('label', '', esc(x.t) + '<small>' + esc(x.h) + '</small><input type="text" value="' + esc(s4().ficha[x.k] || '') + '">');
@@ -17972,7 +17820,7 @@ const ICON = {
   video: '<path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect>'
 };
 function svg(n, s, w) { return '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.5) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[n] || ICON.sparkles) + '</svg>'; }
-const ICON_TAB = { 's3-ruta': 'map', 's3-tareas': 'calendar', 's3-retos-t': 'target', 's3-decidir': 'shuffle', 's3-agentes': 'bot', 's3-retos-a': 'target', 's3-cierre': 'check', 's4-ruta': 'map', 's4-pruebas': 'check', 's4-retos-p': 'target', 's4-dificiles': 'alert', 's4-ajustes': 'shuffle', 's4-entrega': 'users', 's4-presentar': 'slides', 's4-cierre': 'calendar', licencia: 'key', retos: 'target', prompting: 'sparkles', 'teams-chats': 'msg', 'teams-reunion': 'video', facilitator: 'users', planner: 'tasks', onenote: 'notebook', ruta2: 'map', outlook: 'mail', word: 'file', excel: 'sheet', powerpoint: 'slides' };
+const ICON_TAB = { 's3-ruta': 'map', 's3-tareas': 'calendar', 's3-retos-t': 'target', 's3-decidir': 'shuffle', 's3-agentes': 'bot', 's3-retos-a': 'target', 's3-cierre': 'check', 's4-ruta': 'map', 's4-pruebas': 'check', 's4-diagnosticador': 'bot', 's4-dificiles': 'alert', 's4-ajustes': 'shuffle', 's4-entrega': 'users', 's4-presentar': 'slides', 's4-cierre': 'calendar', licencia: 'key', retos: 'target', prompting: 'sparkles', 'teams-chats': 'msg', 'teams-reunion': 'video', facilitator: 'users', planner: 'tasks', onenote: 'notebook', ruta2: 'map', outlook: 'mail', word: 'file', excel: 'sheet', powerpoint: 'slides' };
 const ICON_SES = { 1: 'msg', 2: 'layers', 3: 'bot', 4: 'badge' };
 
 /* Sesi\u00f3n 2 */

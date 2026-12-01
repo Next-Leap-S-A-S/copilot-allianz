@@ -1284,7 +1284,7 @@ function pintarSesion4() {
   c.innerHTML = '<div class="aviso"><div><h2>' + esc(AVISO4.titulo) + '</h2><p>' + esc(AVISO4.texto) + '</p></div></div>' +
     '<p class="note">' + esc(AVISO4.nota) + '</p>' +
     '<div style="margin-top:32px"><h2>La ruta de 120 minutos</h2><p class="note" style="margin-top:6px;font-size:15px">El ancho es proporcional al tiempo.</p><div class="ruta" id="ruta4"></div></div>' +
-    '<div class="card" style="margin-top:24px"><p class="eyebrow">Diagnosticador de agentes</p><p style="margin:8px 0 12px;color:var(--ink2)">Escribe tu idea y recibe un borrador de instrucciones, el flujo y un set de pruebas. Pide el código de la sesión a quien facilita. Lo que escribas allí sale de Copilot: va sin datos de asegurados, clientes ni empleados.</p><button class="btn solid big" type="button" id="irDiag">Abrir el diagnosticador</button></div>';
+    '<div class="card" style="margin-top:24px"><p class="eyebrow">Diagnosticador de agentes</p><p style="margin:8px 0 12px;color:var(--ink2)">Escribe tu agente, responde unas preguntas y recibe la herramienta que conviene, la madurez, el flujo, las instrucciones y 10 pruebas.</p><button class="btn solid big" type="button" id="irDiag">Abrir el diagnosticador</button></div>';
   $('#irDiag', c).addEventListener('click', () => panel4('diagnosticador'));
   const rs = $('#ruta4', c);
   RUTA4.forEach(s => { const d = el('div', 'seg', '<span class="a">' + s.n + '</span><span class="b">' + esc(s.titulo) + '</span><span class="c">' + s.min + ' min</span>'); d.style.flex = s.min + ' 1 0'; d.style.background = s.bg; d.style.color = s.fg; rs.appendChild(d); });
@@ -1309,7 +1309,7 @@ function pintarSesion4() {
 
   /* Diagnosticador */
   c = sec4('diagnosticador');
-  c.innerHTML = encabezado4('/diagnosticador', 'Diagnostica tu agente', 'Carga un ejemplo de tu área o llena el lienzo, y recibe el diagnóstico con madurez, el flujo, las instrucciones y 10 pruebas. Pide el código de la sesión a quien facilita. Escribe sin datos de asegurados, clientes ni empleados.') +
+  c.innerHTML = encabezado4('/diagnosticador', 'Diagnostica tu agente', 'Carga un ejemplo de tu área o llena el lienzo y responde las preguntas. Todo se calcula en tu navegador. Para un análisis con IA, copia el prompt de cada entregable en Copilot, sin datos de asegurados, clientes ni empleados.') +
     '<div class="acciones"><a class="btn" style="text-decoration:none" href="' + esc(GENERADOR_URL) + '" target="_blank" rel="noopener">Abrir en pantalla completa &#8599;</a></div>' +
     '<iframe class="diag" title="Diagnosticador de agentes de Copilot" loading="lazy" allow="clipboard-write" src="' + esc(GENERADOR_URL) + '"></iframe>';
 

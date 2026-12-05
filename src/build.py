@@ -4,6 +4,9 @@
 - template.html   : marcado, estilos y logica (UTF-8, legible)
 - sesion2.js y secciones2/*.js : sesion 2 (funciones por herramienta y prompts por area)
 - sesion1.js      : contenido de la sesion 1 (areas, prompts, ruta), UTF-8 legible
+- videos_datos.js : capitulos de los videos de consulta (lo genera videos_datos.py)
+- videos_config.json : direccion de cada video (vacia = pendiente de publicacion)
+- videos_app.js   : busqueda, reproductor y enlaces directos de los videos
 - assets/         : tipografias .woff2 y logo, se incrustan en base64
 
 El resultado es un unico archivo ASCII puro: fuera de <script> los caracteres
@@ -16,7 +19,7 @@ Antes de escribir, revisa:
 
 Uso:  python3 src/build.py
 """
-import base64, pathlib, re, sys
+import base64, json, pathlib, re, sys
 
 SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
@@ -130,14 +133,21 @@ def main():
     secs2 = sorted((SRC / "secciones2").glob("*.js"))
     js += "\n\n" + "\n\n".join(f.read_text(encoding="utf-8").strip() for f in secs2)
 
+    js += "\n\n" + (SRC / "videos_datos.js").read_text(encoding="utf-8").strip()
+    fuentes = json.loads((SRC / "videos_config.json").read_text(encoding="utf-8"))
+
     problems, n_rci = check_data(js)
     problems += check_template_prose(tpl)
+    app = (SRC / "videos_app.js").read_text(encoding="utf-8").strip()
+    problems += check_template_prose("<script>" + app + "</script>")
     if problems:
         print("revision de redaccion:")
         for p in problems:
             print("  -", p)
         sys.exit(1)
 
+    js += "\n\nconst VIDEO_FUENTES = " + json.dumps(fuentes, ensure_ascii=False).replace("</", "<\\/") + ";"
+    js += "\n\n" + app
     html = (tpl.replace("{{FONT_CSS}}", font_css())
                .replace("{{LOGO_PNG}}", "data:image/png;base64," + b64(SRC / "assets" / "nextleap-mark.png"))
                .replace("{{DATOS}}", js))

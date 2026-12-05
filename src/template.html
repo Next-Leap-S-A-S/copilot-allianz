@@ -267,6 +267,54 @@ details.cortos>summary{cursor:pointer;font-weight:600;font-size:15px;padding:14p
 .cierre p{margin:0;color:#D0D5DD;font-size:16px;line-height:1.55}
 .cierre p b{display:block;color:#fff;margin-bottom:8px}
 textarea{width:100%;min-height:96px;font:400 15px var(--sans);padding:12px 14px;border:1px solid var(--line2);border-radius:10px;resize:vertical;color:var(--ink);background:#fff}
+/* Videos de consulta */
+.vacceso{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:16px;padding:22px 24px;border:1px solid var(--line2);border-radius:12px;text-decoration:none;color:var(--ink)}
+.vacceso:hover{color:var(--ink);border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box}
+.vacceso .tx{flex:1 1 260px;display:flex;flex-direction:column;gap:4px}
+.vacceso .tx b{font-size:1.2rem;font-weight:600}
+.vacceso .tx span{font-size:15px;color:var(--ink3)}
+.vacceso .tag{font-size:13px;font-weight:500}
+.who a.btn{text-decoration:none}
+.vform{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;max-width:760px}
+.vform input{flex:1 1 280px;min-width:0;font:400 16px var(--sans);padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+.vres{display:grid;gap:8px;margin-top:20px;max-width:900px}
+.vres:empty{margin:0}
+.vr{display:flex;gap:16px;align-items:center;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 18px}
+.vr:hover{border-color:#98A2B3}
+.vr.best{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box}
+.vr .tm,.cap .tm{flex:none;min-width:44px;font-family:var(--mono);font-size:14px;color:var(--acc)}
+.vr .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vr .tx span{font-size:14px;color:var(--ink3)}
+.vr .tid,.vcard .tid{font-family:var(--mono);font-size:11px;color:var(--ink4)}
+.vr .tx .tid{font-size:11px;color:var(--ink4)}
+.vr svg{flex:none;color:var(--ink4)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin-top:16px}
+.vcard{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px}
+.vcard:hover{border-color:#98A2B3}
+.vcard b{font-size:14px;font-weight:600;line-height:1.35}
+.vcard .tid:last-child{margin-top:auto}
+.vcard[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#vplayer{flex:999 1 560px;min-width:0;scroll-margin-top:72px;position:sticky;top:76px}
+#vplayer h2{margin:10px 0 14px}
+.marco-v video{display:block;width:100%;max-height:70vh;background:#000;border-radius:12px}
+.pend{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:260px;padding:24px;border:1.5px dashed #98A2B3;border-radius:12px;background:var(--soft);font-size:14px;color:var(--ink3)}
+.pend b{font-size:17px;color:var(--ink)}
+.ahora{margin:12px 0 0;font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.local{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.local[open]{padding-bottom:16px}
+.local summary{cursor:pointer;font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.local label{display:block;margin-top:10px;font-size:13px;color:var(--ink2)}
+.local input{display:block;margin-top:4px;max-width:100%}
+.local .note{margin:0}
+.vlado{flex:1 1 380px;min-width:0}
+.caps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.cap{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px 8px 6px 6px}
+.cap.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cap .ir{flex:1;min-width:0;display:flex;gap:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:8px}
+.cap .ir b{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.cap .pq{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--ink3)}
+@media(max-width:1060px){#vplayer{position:static}}
+@media(max-height:760px){#vplayer{position:static}}
 .foot{margin:40px 0 48px;font-size:13px;line-height:1.6;color:var(--ink4)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:90}
 .toast.on{opacity:1}
@@ -400,6 +448,7 @@ textarea{width:100%;min-height:96px;font:400 15px var(--sans);padding:12px 14px;
     <p class="err" id="gateErr" role="alert"></p>
     <button class="btn solid big" type="submit">Entrar</button>
     <p class="note">Esto no es una cuenta ni lleva contraseña. Tu nombre, tu área y tu avance se guardan solo en este navegador.</p>
+    <p class="note"><a href="#videos">Ver los videos de consulta sin entrar</a></p>
   </form>
 </section>
 
@@ -408,7 +457,7 @@ textarea{width:100%;min-height:96px;font:400 15px var(--sans);padding:12px 14px;
   <div class="in">
     <div class="brand"><img src="{{LOGO_PNG}}" alt="Next Leap"><span>Next Leap</span><span class="sep"></span><span class="tag">FORMACIÓN COPILOT</span></div>
     <nav class="tabs" id="navtabs" aria-label="Secciones de la sesión" hidden></nav>
-    <div class="who"><i class="dot" id="whoDot"></i><span class="n" id="whoName"></span><button class="btn" id="salir" type="button">Salir</button></div>
+    <div class="who"><i class="dot" id="whoDot"></i><span class="n" id="whoName"></span><a class="btn" id="aVideos" href="#videos">Videos</a><button class="btn" id="salir" type="button">Salir</button></div>
   </div>
   <div class="grad" aria-hidden="true"></div>
 </header>
@@ -422,6 +471,7 @@ textarea{width:100%;min-height:96px;font:400 15px var(--sans);padding:12px 14px;
       <p class="lead">Son cuatro clases de 2 horas. Cada una abre cuando llega su día. Elige la sesión para entrar a su material.</p>
     </div>
     <div class="sesiones" id="sesiones"></div>
+    <a class="vacceso" href="#videos"><span class="ico" id="vico"></span><span class="tx"><b>Videos de consulta</b><span>Escribe tu duda y llega al minuto del video que la responde.</span></span><span class="tag">Ver los videos &rarr;</span></a>
     <p class="foot">Programa de Copilot para equipos de Allianz · Next Leap. Los datos que uses en los retos se anonimizan siempre y lo que sale de Copilot es un borrador que revisa la persona responsable.</p>
   </div>
 </main>
@@ -568,6 +618,38 @@ textarea{width:100%;min-height:96px;font:400 15px var(--sans);padding:12px 14px;
   </div>
 </main>
 
+<!-- Videos de consulta -->
+<main id="videos" hidden>
+  <section class="hero2">
+    <div class="wrap">
+      <button class="btn back" id="volver3" type="button">&larr; Las 4 sesiones</button>
+      <div class="path" style="margin-top:24px"><span>NXLP / ALLIANZ / VIDEOS DE CONSULTA</span><span class="s">|</span><span id="vtotal"></span></div>
+      <h1>Videos de consulta<br><span class="dim">Pregunta y llega al minuto.</span></h1>
+      <p class="lead">Escribe tu duda como la dirías. Te mostramos el capítulo que la responde, con el video y el minuto.</p>
+      <form class="vform" id="vform" role="search">
+        <input type="search" id="vq" aria-label="Tu pregunta o palabra clave" placeholder="¿Cómo activo Facilitator en una reunión?" autocomplete="off">
+        <button class="btn solid big" type="submit">Buscar</button>
+      </form>
+      <div class="chips" id="vejemplos" aria-label="Ejemplos de búsqueda"><button type="button">¿Qué licencia tengo?</button><button type="button">Subir una foto</button><button type="button">Plantilla de acta</button><button type="button">Crear una habilidad</button></div>
+      <div class="vres" id="vres" aria-live="polite"></div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec" style="padding-top:36px">
+      <div class="sec-h"><div><p class="k">Biblioteca</p><h2>Los videos</h2></div></div>
+      <div class="vgrid" id="vlista"></div>
+    </section>
+    <div class="lay" style="padding-top:24px">
+      <section id="vplayer" aria-label="Reproductor"></section>
+      <section class="vlado">
+        <div class="sec-h"><div><p class="k">Capítulos</p><h2>Qué responde cada uno</h2></div></div>
+        <ol class="caps" id="vcaps"></ol>
+      </section>
+    </div>
+    <p class="foot">Las pantallas de Copilot cambian con frecuencia. Si algo se movió de lugar, búscalo por su nombre.</p>
+  </div>
+</main>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -601,7 +683,10 @@ function fallback(txt, ok) {
 
 /* Vistas */
 function vista(v) {
-  ['gate', 'home', 's1', 's2'].forEach(id => { $('#' + id).hidden = id !== v; });
+  ['gate', 'home', 's1', 's2', 'videos'].forEach(id => { $('#' + id).hidden = id !== v; });
+  if (v !== 'videos') salirDeVideos();
+  ['#whoDot', '#whoName', '#salir'].forEach(s => { $(s).hidden = !st.user; });
+  $('#aVideos').hidden = v === 'videos';
   $('#nav').hidden = v === 'gate';
   $('#navtabs').hidden = v !== 's1' && v !== 's2';
   if (v === 's1' || v === 's2') pestanas(v === 's1' ? PANELES : PANELES2);
@@ -999,7 +1084,11 @@ $('#salir').addEventListener('click', () => { st.user = null; save(); location.h
 iniciarGate();
 iniciarSesion1();
 iniciarSesion2();
-if (st.user) { pintarUsuario(); (location.hash === '#sesion-1') ? irSesion1() : (location.hash === '#sesion-2') ? irSesion2() : irHome(); }
+iniciarVideos();
+$('#vico').innerHTML = svg('video', 20);
+const enlaceVideo = leerEnlace(location.hash);
+if (enlaceVideo) irVideos(enlaceVideo);
+else if (st.user) { pintarUsuario(); (location.hash === '#sesion-1') ? irSesion1() : (location.hash === '#sesion-2') ? irSesion2() : irHome(); }
 else vista('gate');
 </script>
 </body>
